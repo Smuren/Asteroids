@@ -47,6 +47,10 @@ def main():
                 log_event("player_hit")
                 print("Gave over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    shot.kill()
+                    asteroid.kill()
 
         # Draws
         for draw in drawable:
